@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Reach Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Social Media Reach Predictor</h1>
+        <p>Enter the post details below to predict if the reach will be low, medium, or high.</p>
+        <form action="/predict" method="post">
+            <label for="followers">Number of Followers</label>
+            <input type="number" id="followers" name="followers" min="0" required>
+
+            <label for="likes">Number of Likes</label>
+            <input type="number" id="likes" name="likes" min="0" required>
+
+            <label for="shares">Number of Shares</label>
+            <input type="number" id="shares" name="shares" min="0" required>
+
+            <label for="views">Number of Views</label>
+            <input type="number" id="views" name="views" min="0" required>
+
+            <label for="comments">Number of Comments</label>
+            <input type="number" id="comments" name="comments" min="0" required>
+
+            <label for="hashtags">Hashtag Count</label>
+            <input type="number" id="hashtags" name="hashtags" min="0" required>
+
+            <label for="post_length">Post Length (characters)</label>
+            <input type="number" id="post_length" name="post_length" min="0" required>
+
+            <button type="submit">Predict Reach</button>
+        </form>
+    </div>
+</body>
+</html> 

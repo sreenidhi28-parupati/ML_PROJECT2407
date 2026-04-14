@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Prediction Result</h1>
+        <p>The predicted social media reach category is: <strong>{{ prediction }}</strong></p>
+        {% if accuracy is not none %}
+            <p class="metric">Model accuracy on test data: <strong>{{ (accuracy * 100) | round(1) }}%</strong></p>
+        {% endif %}
+        <div class="visual-row">
+            <div class="visual-card">
+                <h2>Reach Distribution</h2>
+                <img src="{{ url_for('static', filename='reach_distribution.png') }}" alt="Reach Distribution">
+            </div>
+            <div class="visual-card">
+                <h2>Likes vs Reach</h2>
+                <img src="{{ url_for('static', filename='likes_vs_reach.png') }}" alt="Likes vs Reach">
+            </div>
+            <div class="visual-card">
+                <h2>Views vs Reach</h2>
+                <img src="{{ url_for('static', filename='views_vs_reach.png') }}" alt="Views vs Reach">
+            </div>
+        </div>
+        <a href="/">Predict Again</a>
+    </div>
+</body>
+</html>
